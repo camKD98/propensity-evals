@@ -17,6 +17,10 @@ pip install -r requirements.txt
 python scripts/probe_arc.py   # connectivity smoke test (free tiers only; add --apex for apex)
 ```
 
+**Windows quirk:** in Git Bash, bare `python` resolves to the broken Microsoft
+Store alias (`Permission denied`). Use `.venv/Scripts/python` explicitly, or run
+commands in PowerShell where `python` resolves correctly.
+
 Evals run through `inspect_ai`. ARC-AI is wired in via the generic OpenAI-compatible
 provider — run it through `scripts/inspect_arc.py`, which picks a working key and
 exports it as `ARC_API_KEY` (the only name the provider reads):

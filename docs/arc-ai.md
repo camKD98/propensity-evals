@@ -35,7 +35,10 @@ Qwen3.8-27B overall #72, agentic #24, coding #58.
   practice**: a 4,096-output-token apex call left dashboard spend at £0.0000
   (Nov 22). apex_pro untested. Re-verify once before any large scheduled run —
   metering could lag or pricing could change.
-- £100 starter credit per account; top-ups via department cost code.
+- £100 starter credit per account; top-ups via department cost code. The credit
+  exists for (a) `arc:apex_pro`/`deep-research` — the one capability flagged as
+  genuinely expensive — and (b) provisioning for whenever the £0.00 price table
+  gets real numbers; metering (per-key spend, daily caps) is already live.
 - Dashboard budget alerts checked every 15 min.
 - `usage` token counts come back on chat completions including thinking tokens;
   apex can consume the entire `max_tokens` on reasoning and return
