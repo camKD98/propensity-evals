@@ -12,7 +12,7 @@ Condensed from https://ai.create.kcl.ac.uk docs, Nov 2026. Full docs live on the
 
 | ID | Tier | Underlying model | Context | Max output | Cost |
 |---|---|---|---|---|---|
-| `arc:apex` | Pro | GLM-5.3 (Z.AI), 753B/40B-active MoE, NVFP4 | 1,048,576 | 128,000 | **billed** (table shows £0.00 — verify) |
+| `arc:apex` | Pro | GLM-5.3 (Z.AI), 753B/40B-active MoE, NVFP4 | 1,048,576 | 128,000 | free (verified Nov 22 — see Billing) |
 | `arc:nexus` | Standard | Qwen3.8-27B dense, NVFP4 — medium thinking | 262,144 | 128,000 | free |
 | `arc:lite` | Fast | Qwen3.8-27B — low thinking | 262,144 | 128,000 | free |
 | `arc:nano` | Ultra Fast | Qwen3.8-27B — no thinking | 262,144 | 128,000 | free |
@@ -23,24 +23,34 @@ Condensed from https://ai.create.kcl.ac.uk docs, Nov 2026. Full docs live on the
 | `arc:apex_pro` | Pro | GLM-5.3 variant; only model supporting `/responses` + deep research | — | — | **billed** |
 
 nexus/lite/nano are the **same weights** at different thinking-effort defaults —
-useful as controlled thinking-mode conditions.
+useful as controlled thinking-mode conditions. Live `/v1/models` (Nov 22) also
+lists `arc:embed`, not in the table above.
 
 BenchLM snapshot (Nov 2026): GLM-5.3 overall #48, **agentic #14**, coding #33;
 Qwen3.8-27B overall #72, agentic #24, coding #58.
 
 ## Billing
 
-- **Only `arc:apex` and `arc:apex_pro` consume credit.** All other models free.
+- **Marked billed: only `arc:apex` and `arc:apex_pro` — but apex verified free in
+  practice**: a 4,096-output-token apex call left dashboard spend at £0.0000
+  (Nov 22). apex_pro untested. Re-verify once before any large scheduled run —
+  metering could lag or pricing could change.
 - £100 starter credit per account; top-ups via department cost code.
 - Dashboard budget alerts checked every 15 min.
+- `usage` token counts come back on chat completions including thinking tokens;
+  apex can consume the entire `max_tokens` on reasoning and return
+  `content: null` — set `max_tokens` generously for it.
 
 ## API keys
 
 - Created at dashboard → API Keys. Format `sk-...`. Copied once, then hashed.
 - **Internal-only keys** (default): private network ranges only — campus/VPN/servers.
-  Can access MCP servers.
+  Can access MCP servers. → `ARC_API_KEY_INTERNAL` in `.env`
 - **Public internet keys**: work anywhere; regular accounts get a **daily budget cap**;
-  cannot access MCP servers.
+  cannot access MCP servers. → `ARC_API_KEY_EXTERNAL` in `.env`
+- `scripts/arc_keys.py` resolves a working key empirically (internal first — uncapped;
+  external fallback on failure) and scripts export it as `ARC_API_KEY`, the name
+  inspect_ai's `openai-api/arc` provider reads.
 - Optional per-key IP allowlists; up to 10 keys; revocable anytime.
 
 ## Endpoints
